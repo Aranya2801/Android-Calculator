@@ -107,7 +107,7 @@ Then open http://localhost:5173/Android-Calculator/.
 | `npm run bench` | Accuracy study, writes `docs/accuracy-results.json` |
 | `npm run lint` | ESLint, zero warnings allowed |
 
-Pushing to `main` runs lint, tests, the benchmark and the build, then deploys to GitHub Pages (`.github/workflows/ci.yml`). Pages has to be set to "GitHub Actions" as its source in the repo settings.
+Every push runs lint, tests, the benchmark and the build (`.github/workflows/ci.yml`). Pushes to `main` also deploy to GitHub Pages (`.github/workflows/deploy.yml`), which needs Settings → Pages → Source set to "GitHub Actions".
 
 ## Keyboard
 
