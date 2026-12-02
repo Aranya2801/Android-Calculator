@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Every color in the app comes from these variables, switched by data-theme on <html>.
+   Changing theme is one attribute write, no React re-render of the keypad. */
+
+:root,
+[data-theme='dark'] {
+  --bg: #0f1115;
+  --surface: #171a21;
+  --surface-2: #1e222b;
+  --border: #272c36;
+  --key: #232833;
+  --key-hover: #2b313d;
+  --text: #e8eaed;
+  --muted: #8b93a1;
+  --accent: #3b82f6;
+  --accent-text: #ffffff;
+  --op: #f59e0b;
+  --danger: #ef4444;
+  --func: #a5b4fc;
+}
+
+[data-theme='amoled'] {
+  --bg: #000000;
+  --surface: #070707;
+  --surface-2: #0e0e0e;
+  --border: #1a1a1a;
+  --key: #111111;
+  --key-hover: #1b1b1b;
+  --text: #f1f1f1;
+  --muted: #7d7d7d;
+  --accent: #2563eb;
+  --accent-text: #ffffff;
+  --op: #fb923c;
+  --danger: #f87171;
+  --func: #93c5fd;
+}
+
+[data-theme='light'] {
+  --bg: #eef0f4;
+  --surface: #ffffff;
+  --surface-2: #f6f7f9;
+  --border: #e1e4ea;
+  --key: #f1f3f6;
+  --key-hover: #e5e8ee;
+  --text: #1c2027;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --accent-text: #ffffff;
+  --op: #d97706;
+  --danger: #dc2626;
+  --func: #4f46e5;
+}
+
+/* loosely based on the Material You green palette */
+[data-theme='material'] {
+  --bg: #f2f6ee;
+  --surface: #fbfdf8;
+  --surface-2: #eaf1e4;
+  --border: #d6e2cf;
+  --key: #e3ecdc;
+  --key-hover: #d6e3cd;
+  --text: #1a1c18;
+  --muted: #5d6658;
+  --accent: #386a20;
+  --accent-text: #ffffff;
+  --op: #386a20;
+  --danger: #ba1a1a;
+  --func: #386a20;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Nunito', system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.num {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.key {
+  @apply num flex select-none items-center justify-center rounded-2xl text-xl transition-[background,transform] duration-100;
+  background: var(--key);
+  min-height: 3.25rem;
+}
+.key:hover {
+  background: var(--key-hover);
+}
+.key:active {
+  transform: scale(0.96);
+}
+.key:disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+.key-sm {
+  @apply text-base;
+  min-height: 2.6rem;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  @apply rounded-2xl;
+}
+
+.field {
+  @apply w-full rounded-xl px-3 py-2 outline-none;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.field:focus {
+  border-color: var(--accent);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
