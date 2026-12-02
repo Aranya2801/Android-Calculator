@@ -1,57 +1,34 @@
-# Contributing to Android Calculator
+# Contributing
 
-Thank you for your interest in contributing! 🎉
+Thanks for taking a look. Bug reports with a concrete input are the most useful thing you can send: "`sin(210)` shows X, should be −0.5" is much easier to act on than "trig is wrong".
 
-## Development Setup
+## Setup
 
-1. Fork & clone the repo
-2. `npm install`
-3. `npm run dev` — starts dev server at `http://localhost:5173/Android-Calculator/`
-
-## Branch Naming
-
-| Type | Pattern | Example |
-|------|---------|---------|
-| Feature | `feature/description` | `feature/graphing-mode` |
-| Bug fix | `fix/description` | `fix/trig-deg-conversion` |
-| Docs | `docs/description` | `docs/update-readme` |
-| Refactor | `refactor/description` | `refactor/calc-engine` |
-
-## Commit Messages
-
-Follow [Conventional Commits](https://www.conventionalcommits.org/):
-
-```
-feat: add graphing mode
-fix: correct RAD to DEG conversion in tan()
-docs: update keyboard shortcuts table
-refactor: extract base conversion logic
-test: add factorial edge case tests
+```bash
+npm install
+npm run dev     # http://localhost:5173/Android-Calculator/
 ```
 
-## Code Style
+## Before opening a PR
 
-- TypeScript strict mode — no `any` types
-- Functional React components only
-- CSS custom properties for all theming
-- Keep component files focused (< 200 lines)
+```bash
+npm run lint
+npm test
+npm run bench   # must still report 0 wrong for the exact engine
+npm run build
+```
 
-## Pull Request Checklist
+CI runs the same four steps.
 
-- [ ] `npm run build` passes with no errors
-- [ ] `npm run lint` reports no new warnings
-- [ ] Feature is tested manually in all 4 themes
-- [ ] README updated if new features are added
-- [ ] New utility functions have JSDoc comments
+## Where things live
 
-## Reporting Bugs
+- Math goes in `src/engine/` and must not import React. If you add a function, add it to `FUNCTIONS` in `parser.ts`, handle it in `evaluate.ts`, and add tests in `src/engine/__tests__/`.
+- If a new function has inputs with rational answers (like `sin(30°)`), add those to `special.ts` so they stay exact.
+- New units go in `src/data/units.ts`. Write the factor in calculator syntax and use the exact definition when one exists (`0.45359237` for a pound, not `0.4536`).
+- Themes are CSS variables in `src/styles/globals.css`.
 
-Please open an issue with:
-- Steps to reproduce
-- Expected vs actual behavior
-- Browser & OS version
-- Screenshot if applicable
+## Style
 
-## Questions?
-
-Open a Discussion or ping [@Aranya2801](https://github.com/Aranya2801) on GitHub.
+- TypeScript strict, no `any`
+- Prettier handles formatting (`npm run format`)
+- Commit messages in the [Conventional Commits](https://www.conventionalcommits.org/) style, e.g. `fix(engine): exact cos at 270 grad`

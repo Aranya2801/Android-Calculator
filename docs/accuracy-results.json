@@ -1,0 +1,43 @@
+{
+  "seed": 20260101,
+  "precision": 12,
+  "categories": {
+    "Decimal arithmetic": {
+      "total": 20000,
+      "wrong": {
+        "double-raw": 8103,
+        "double-12": 18
+      }
+    },
+    "Money and percent": {
+      "total": 5000,
+      "wrong": {
+        "double-raw": 1503
+      }
+    },
+    "Round trips": {
+      "total": 5000,
+      "wrong": {
+        "double-raw": 797
+      }
+    },
+    "Trig at special angles (deg)": {
+      "total": 291,
+      "wrong": {
+        "double-raw": 234,
+        "double-12": 32
+      }
+    },
+    "Powers and roots": {
+      "total": 2000,
+      "wrong": {
+        "double-raw": 36
+      }
+    }
+  },
+  "timing": {
+    "expressions": 20000,
+    "doubleMicros": 0.31685925000000453,
+    "exactMicros": 3.1518408499999966
+  }
+}
