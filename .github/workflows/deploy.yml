@@ -1,8 +1,6 @@
 name: Deploy to GitHub Pages
 
 # Needs Settings -> Pages -> Source set to "GitHub Actions".
-# Until that is switched on the deploy step can't run, so it is allowed to
-# fail without marking the commit red.
 
 on:
   push:
@@ -36,7 +34,6 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    continue-on-error: true
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
